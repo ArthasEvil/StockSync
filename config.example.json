@@ -1,0 +1,53 @@
+{
+  "FEED_URL": "",
+  "COMM_URL": "",
+  "MAPPING_SHEET_ID": "",
+  "ALERT_EMAIL": "",
+  "DATA_SHEET_NAME": "Лист1",
+  "COLUMNS_TO_UPDATE": [
+    8,
+    15,
+    16,
+    30
+  ],
+  "MIN_BUY_PRICE_UAH": null,
+  "MAX_BUY_PRICE_UAH": null,
+  "API_BASE": "",
+  "API_PAGE_LIMIT": 500,
+  "STOCK_BUFFER": 1,
+  "STOCK_MIN": 1,
+  "API_MIN_RATIO": 0.5,
+  "API_MIN_RECOGNIZED": 0.2,
+  "STOCK_MANY_VALUE": 2,
+  "API_ID_KEYS": [
+    "id",
+    "product_id",
+    "productId",
+    "offer_id",
+    "code"
+  ],
+  "API_QTY_KEYS": [
+    "count",
+    "quantity",
+    "stock_quantity",
+    "stock",
+    "amount",
+    "qty",
+    "balance",
+    "remain",
+    "available_quantity"
+  ],
+  "ALERT_COOLDOWN_MS": 21600000,
+  "USD_RATE": null,
+  "EXTRA_MARKUP_CHEAP": null,
+  "EXTRA_MARKUP_EXPENSIVE": null,
+  "MIN_PROFIT_CHEAP_UAH": null,
+  "MIN_PROFIT_EXPENSIVE_UAH": null,
+  "BLACKLIST": {
+    "ids": [],
+    "vendorCodes": [],
+    "keywords": []
+  },
+  "SUPPLIER_ONE_STOCK_FEED_URL": "",
+  "DIAG_PRODUCT_ID": ""
+}
