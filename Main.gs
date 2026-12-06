@@ -104,12 +104,12 @@ function validateStockCoverage_(rows, api, activeIds) {
 }
 
 function updateFeed() {
-  console.log("🚀 Запуск синхронизатора SupplierOne с блэклистом...");
+  console.log("Запуск синхронизатора SupplierOne с блэклистом...");
   const sheet = getDataSheet_();
 
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) {
-    console.error("⛔ Другой процесс уже работает, выходим.");
+    console.error("Другой процесс уже работает, выходим.");
     return;
   }
 
@@ -396,7 +396,7 @@ function updateFeed() {
     }
     PropertiesService.getScriptProperties().setProperty('lastFeedUpdate', new Date().toISOString());
     setSupplierOneHealth_('ok');
-    console.log(`✅ Синхронизация завершена. Загружено из фида: ${Object.keys(seenIds).length}, Помечено "нет в наличии": ${markedOutCount}, Отфильтровано блэклистом: ${skippedCount}, Отфильтровано по цене (вне ${MIN_BUY_PRICE_UAH}–${MAX_BUY_PRICE_UAH} грн или цена отсутствует): ${skippedByPriceCount}`);
+    console.log(`Синхронизация завершена. Загружено из фида: ${Object.keys(seenIds).length}, Помечено "нет в наличии": ${markedOutCount}, Отфильтровано блэклистом: ${skippedCount}, Отфильтровано по цене (вне ${MIN_BUY_PRICE_UAH}–${MAX_BUY_PRICE_UAH} грн или цена отсутствует): ${skippedByPriceCount}`);
 
   } catch (e) {
     closeSupplierOneStock_(sheet, e.message);
@@ -410,7 +410,7 @@ function updateFeed() {
 function syncStock() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) {
-    console.error("⛔ Другой процесс (updateFeed/syncStock) уже работает, выходим.");
+    console.error("Другой процесс (updateFeed/syncStock) уже работает, выходим.");
     return;
   }
   try {
@@ -456,7 +456,7 @@ function syncStockInner(sheet) {
     throw new Error(res.error + ". " + res.info);
   }
   if (api.samples.length > 0) {
-    console.log("ℹ️ Нераспознанные значения остатка (такие товары ставятся в '-'): " + api.samples.join(" | "));
+    console.log("Нераспознанные значения остатка (такие товары ставятся в '-'): " + api.samples.join(" | "));
   }
 
   let changed = 0, setOut = 0, setIn = 0, unknown = 0;
@@ -484,7 +484,7 @@ function syncStockInner(sheet) {
   SpreadsheetApp.flush();
   PropertiesService.getScriptProperties().setProperty('lastStockSync', new Date().toISOString());
   setSupplierOneHealth_('ok');
-  console.log(`✅ syncStock готов. Изменено строк: ${changed} (стало "-": ${setOut}, стало "+": ${setIn}), непонятный остаток поставлен в "-": ${unknown}`);
+  console.log(`syncStock готов. Изменено строк: ${changed} (стало "-": ${setOut}, стало "+": ${setIn}), непонятный остаток поставлен в "-": ${unknown}`);
 }
 
 function fetchAllStockFromApi(apiKey) {
@@ -777,12 +777,12 @@ function setupTriggers() {
   ScriptApp.newTrigger("syncStock").timeBased().everyHours(1).create();
 
   ScriptApp.newTrigger("updateFeed").timeBased().atHour(3).everyDays(1).create();
-  console.log("✅ Триггеры созданы: syncStock — каждый час, updateFeed — 03:00");
+  console.log("Триггеры созданы: syncStock — каждый час, updateFeed — 03:00");
 }
 
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu("🔄 SupplierOne Фид")
+    .createMenu("SupplierOne Фид")
     .addItem("Обновить всё (фид)", "updateFeed")
     .addItem("Обновить только остатки (API)", "syncStock")
     .addItem("Диагностика товара (выбранная строка)", "diagStock")
